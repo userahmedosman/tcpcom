@@ -4,7 +4,7 @@ use std::io::{BufRead, BufReader};
 use std::net::{TcpListener, TcpStream};
 use std::sync::{Arc, Mutex};
 use std::thread;
-// use miniserver::*;
+use miniserver::*;
 
 type Clients = Arc<Mutex<HashMap<String, Arc<Mutex<TcpStream>>>>>;
 
@@ -49,7 +49,7 @@ fn handle_client(stream: TcpStream, client_id:String, target_id:String, clients:
 fn main() -> std::io::Result<()> {
     let listener = TcpListener::bind("127.0.0.1:7878")?;
     println!("Server listening on 127.0.0.1:7878");
-    // let pool = ThreadPool::new(4);
+    let pool = ThreadPool::new(4);
     let clients:Clients = Arc::new(Mutex::new(HashMap::new()));
     let mut client_counter = 0;
     for incoming in listener.incoming() {
@@ -72,7 +72,7 @@ fn main() -> std::io::Result<()> {
                 println!("Registered: {client_id}");
                
                 let clients_for_thread = Arc::clone(&clients);
-                thread::spawn(move || {
+                pool.execute(move || {
                     if let Err(err) = handle_client(stream, client_id, target_id, clients_for_thread) {
                     eprintln!("Client error: {err}");
                     }
