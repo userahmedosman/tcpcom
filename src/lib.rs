@@ -45,7 +45,7 @@ impl Drop for ThreadPool {
             }
         }
     }
-}#[warn(unused, unused_variables, dead_code)]
+}
 struct Worker {
     id: usize,
     thread: Option<thread::JoinHandle<()>>,

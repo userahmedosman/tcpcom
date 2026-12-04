@@ -4,7 +4,7 @@ use std::io::{BufRead, BufReader};
 use std::net::{TcpListener, TcpStream};
 use std::sync::{Arc, Mutex};
 use std::thread;
-use miniserver::*;
+use tcpcom::*;
 
 type Clients = Arc<Mutex<HashMap<String, Arc<Mutex<TcpStream>>>>>;
 
@@ -13,8 +13,6 @@ fn handle_client(stream: TcpStream, client_id:String, target_id:String, clients:
     let mut reader = BufReader::new(stream);
 
     let mut message = String::new();
-
-   
 
     loop {
         message.clear();
